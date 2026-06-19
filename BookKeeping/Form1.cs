@@ -149,13 +149,69 @@ namespace BookKeeping
 
         private void 開啟舊檔OToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            bool merge = false;
+
+            if (isUnsaved)
+            {
+                DialogResult result = MessageBox.Show(
+                    "畫面上目前有尚未存檔的新紀錄！\n\n請問是否要將這些新紀錄「加入」即將開啟的舊檔中？\n\n► 按【是】：保留新紀錄，並與舊檔合併\n► 按【否】：刪除新紀錄，直接載入舊檔\n► 按【取消】：中斷操作",
+                    "合併確認",
+                    MessageBoxButtons.YesNoCancel,
+                    MessageBoxIcon.Question);
+
+                if (result == DialogResult.Yes)
+                {
+                    merge = true;
+                }
+                else if (result == DialogResult.No)
+                {
+                    merge = false;
+                }
+                else
+                {
+                    return;
+                }
+            }
+
             openFileDialog1.Filter = "CSV 檔案 (*.csv)|*.csv";
             if (openFileDialog1.ShowDialog() == DialogResult.OK)
             {
                 currentFilePath = openFileDialog1.FileName;
-                LoadData(openFileDialog1.FileName);
+
+                if (!merge)
+                {
+                    records.Clear();
+                }
+
+                string[] lines = File.ReadAllLines(currentFilePath);
+                for (int i = 1; i < lines.Length; i++)
+                {
+                    string[] parts = lines[i].Split(',');
+                    if (parts.Length == 5)
+                    {
+                        records.Add(new ExpenseRecord
+                        {
+                            Date = parts[0],
+                            Type = parts[1],
+                            Category = parts[2],
+                            Amount = int.Parse(parts[3]),
+                            Note = parts[4]
+                        });
+                    }
+                }
+
                 UpdateGrid();
-                MessageBox.Show("資料讀取成功！");
+
+                if (merge)
+                {
+                   isUnsaved = true;
+                    MessageBox.Show("舊檔資料已成功載入，與新紀錄合併\n\n記得儲存喔", "合併成功", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                else
+                {
+                    isUnsaved = false;
+                    MessageBox.Show("資料讀取成功！", "讀取成功", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
             }
         }
 
@@ -171,7 +227,7 @@ namespace BookKeeping
 
             if (monthRecords.Count == 0)
             {
-                MessageBox.Show($"【{targetMonth}】 沒有紀錄！", "統計結果");
+                MessageBox.Show($"【{targetMonth}】 沒有紀錄", "統計結果");
                 return;
             }
 
@@ -209,24 +265,21 @@ namespace BookKeeping
             if (isUnsaved)
             {
                 DialogResult result = MessageBox.Show(
-                    "您有尚未存檔的記帳紀錄！\n\n請問要先「另存新檔」再離開嗎？",
+                    "您有尚未存檔的新紀錄\n\n離開前要先儲存嗎？\n\n► 【是】：儲存變更\n► 【否】：直接刪除並離開\n► 【取消】：留在目前畫面",
                     "未存檔警告",
                     MessageBoxButtons.YesNoCancel,
                     MessageBoxIcon.Warning);
 
                 if (result == DialogResult.Yes)
                 {
-                    儲存新檔SToolStripMenuItem_Click(null, null);
-
-                    if (isUnsaved)
-                    {
-                        e.Cancel = true;
-                    }
+                    儲存VToolStripMenuItem_Click(null, null);
+                    if (isUnsaved) e.Cancel = true;
                 }
                 else if (result == DialogResult.Cancel)
                 {
                     e.Cancel = true;
                 }
+                // 選【否】就會什麼都不做，讓視窗直接關閉 (未存檔的資料就刪掉了)
             }
         }
 
@@ -270,13 +323,13 @@ namespace BookKeeping
 
             if (string.IsNullOrEmpty(targetCategory))
             {
-                MessageBox.Show("請先選擇要刪除的分類！", "提示", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("請先選擇要刪除的分類", "提示", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             if (!cbCategory.Items.Contains(targetCategory))
             {
-                MessageBox.Show("這個分類不在清單中，無法刪除！", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("這個分類不在清單中，無法刪除", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
@@ -310,7 +363,6 @@ namespace BookKeeping
                 MessageBox.Show("檔案已儲存", "儲存成功", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
-
     }
     public class ExpenseRecord
     {

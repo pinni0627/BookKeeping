@@ -53,6 +53,7 @@
             this.dgvExpenses = new System.Windows.Forms.DataGridView();
             this.saveFileDialog1 = new System.Windows.Forms.SaveFileDialog();
             this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
+            this.label1 = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
             this.menuStrip1.SuspendLayout();
             this.panel2.SuspendLayout();
@@ -61,7 +62,7 @@
             // 
             // dateTimePicker1
             // 
-            this.dateTimePicker1.Location = new System.Drawing.Point(2, 70);
+            this.dateTimePicker1.Location = new System.Drawing.Point(2, 26);
             this.dateTimePicker1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.dateTimePicker1.Name = "dateTimePicker1";
             this.dateTimePicker1.Size = new System.Drawing.Size(231, 26);
@@ -69,6 +70,7 @@
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.label1);
             this.panel1.Controls.Add(this.btnDeleteCategory);
             this.panel1.Controls.Add(this.btnAddCategory);
             this.panel1.Controls.Add(this.cbType);
@@ -91,7 +93,7 @@
             // btnDeleteCategory
             // 
             this.btnDeleteCategory.Font = new System.Drawing.Font("微軟正黑體", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.btnDeleteCategory.Location = new System.Drawing.Point(212, 98);
+            this.btnDeleteCategory.Location = new System.Drawing.Point(212, 54);
             this.btnDeleteCategory.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnDeleteCategory.Name = "btnDeleteCategory";
             this.btnDeleteCategory.Size = new System.Drawing.Size(23, 24);
@@ -103,7 +105,7 @@
             // btnAddCategory
             // 
             this.btnAddCategory.Font = new System.Drawing.Font("微軟正黑體", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.btnAddCategory.Location = new System.Drawing.Point(188, 98);
+            this.btnAddCategory.Location = new System.Drawing.Point(188, 54);
             this.btnAddCategory.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnAddCategory.Name = "btnAddCategory";
             this.btnAddCategory.Size = new System.Drawing.Size(23, 24);
@@ -115,7 +117,7 @@
             // cbType
             // 
             this.cbType.FormattingEnabled = true;
-            this.cbType.Location = new System.Drawing.Point(20, 132);
+            this.cbType.Location = new System.Drawing.Point(20, 88);
             this.cbType.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cbType.Name = "cbType";
             this.cbType.Size = new System.Drawing.Size(79, 26);
@@ -124,7 +126,7 @@
             // btnClear
             // 
             this.btnClear.Font = new System.Drawing.Font("微軟正黑體", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.btnClear.Location = new System.Drawing.Point(103, 186);
+            this.btnClear.Location = new System.Drawing.Point(103, 142);
             this.btnClear.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnClear.Name = "btnClear";
             this.btnClear.Size = new System.Drawing.Size(56, 23);
@@ -136,7 +138,7 @@
             // btnDelete
             // 
             this.btnDelete.Font = new System.Drawing.Font("微軟正黑體", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.btnDelete.Location = new System.Drawing.Point(176, 293);
+            this.btnDelete.Location = new System.Drawing.Point(176, 192);
             this.btnDelete.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.Size = new System.Drawing.Size(56, 23);
@@ -148,7 +150,7 @@
             // btnAdd
             // 
             this.btnAdd.Font = new System.Drawing.Font("微軟正黑體", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.btnAdd.Location = new System.Drawing.Point(176, 186);
+            this.btnAdd.Location = new System.Drawing.Point(176, 142);
             this.btnAdd.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.Size = new System.Drawing.Size(56, 23);
@@ -159,7 +161,7 @@
             // 
             // txtNote
             // 
-            this.txtNote.Location = new System.Drawing.Point(103, 158);
+            this.txtNote.Location = new System.Drawing.Point(103, 114);
             this.txtNote.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtNote.Name = "txtNote";
             this.txtNote.Size = new System.Drawing.Size(131, 26);
@@ -167,7 +169,7 @@
             // 
             // txtAmount
             // 
-            this.txtAmount.Location = new System.Drawing.Point(103, 131);
+            this.txtAmount.Location = new System.Drawing.Point(103, 87);
             this.txtAmount.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtAmount.Name = "txtAmount";
             this.txtAmount.Size = new System.Drawing.Size(131, 26);
@@ -176,7 +178,7 @@
             // cbCategory
             // 
             this.cbCategory.FormattingEnabled = true;
-            this.cbCategory.Location = new System.Drawing.Point(2, 98);
+            this.cbCategory.Location = new System.Drawing.Point(2, 54);
             this.cbCategory.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cbCategory.Name = "cbCategory";
             this.cbCategory.Size = new System.Drawing.Size(186, 26);
@@ -296,6 +298,16 @@
             // 
             this.openFileDialog1.FileName = "openFileDialog1";
             // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("微軟正黑體", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.label1.Location = new System.Drawing.Point(59, 117);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(39, 19);
+            this.label1.TabIndex = 10;
+            this.label1.Text = "備註";
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
@@ -347,6 +359,7 @@
         private System.Windows.Forms.Button btnAddCategory;
         private System.Windows.Forms.Button btnDeleteCategory;
         private System.Windows.Forms.ToolStripMenuItem 儲存VToolStripMenuItem;
+        private System.Windows.Forms.Label label1;
     }
 }
 
